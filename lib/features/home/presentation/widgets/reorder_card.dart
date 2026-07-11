@@ -20,7 +20,7 @@ class ReorderCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      width: 164.w,
+      width: 200.w,
       decoration: AppStyles.sectionCardDecoration(),
       child: Padding(
         padding: EdgeInsets.all(10.w),
@@ -34,7 +34,7 @@ class ReorderCard extends StatelessWidget {
                   height: 36.r,
                   decoration: item.imagePath != null
                       ? BoxDecoration(
-                          shape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(10.r),
                           image: DecorationImage(
                             image: AssetImage(item.imagePath!),
                             fit: BoxFit.cover,
@@ -66,17 +66,17 @@ class ReorderCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.labelLarge?.copyWith(
-                          fontSize: 11.sp,
+                          fontSize: 14.sp,
                           color: AppColors.darkText,
                         ),
                       ),
-                      SizedBox(height: 2.h),
+                      SizedBox(height: 10.h),
                       Text(
                         item.description.resolve(locale),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          fontSize: 9.sp,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontSize: 13.sp,
                           color: AppColors.mutedText,
                         ),
                       ),
@@ -87,17 +87,18 @@ class ReorderCard extends StatelessWidget {
             ),
             const Spacer(),
             Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Icon(
                   Icons.refresh_rounded,
-                  size: 14.r,
+                  size: 20.r,
                   color: AppColors.primary,
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  'reorder_button'.tr(),
+                  context.tr('reorder_button'),
                   style: theme.textTheme.bodySmall?.copyWith(
-                    fontSize: 10.sp,
+                    fontSize: 12.sp,
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),

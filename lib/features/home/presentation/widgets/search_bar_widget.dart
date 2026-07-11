@@ -20,27 +20,13 @@ class SearchBarWidget extends StatelessWidget {
           height: 42.h,
           padding: EdgeInsets.symmetric(horizontal: 10.w),
           decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(14.r),
+            color: AppColors.border,
+            borderRadius: BorderRadius.circular(5.r),
             border: Border.all(color: AppColors.border, width: 1.w),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'cart_price'.tr(),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: AppColors.darkText,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 12.sp,
-                ),
-              ),
-              SizedBox(width: 8.w),
-              Container(
-                width: 1.w,
-                height: 20.h,
-                color: AppColors.border,
-              ),
               SizedBox(width: 8.w),
               Stack(
                 clipBehavior: Clip.none,
@@ -63,20 +49,35 @@ class SearchBarWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.accent,
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.surface, width: 1.w),
+                        border: Border.all(
+                          color: AppColors.surface,
+                          width: 1.w,
+                        ),
                       ),
                       alignment: Alignment.center,
                       child: Text(
                         '50',
                         style: theme.textTheme.labelSmall?.copyWith(
-                              color: AppColors.surface,
-                              fontSize: 8.sp,
-                              fontWeight: FontWeight.w700,
-                            ),
+                          color: AppColors.surface,
+                          fontSize: 8.sp,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
                 ],
+              ),
+              SizedBox(width: 8.w),
+              Container(width: 1.w, height: 20.h, color: AppColors.lightBlueGrey),
+              SizedBox(width: 8.w),
+
+              Text(
+                context.tr('cart_price'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: AppColors.darkText,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12.sp,
+                ),
               ),
             ],
           ),
@@ -86,7 +87,7 @@ class SearchBarWidget extends StatelessWidget {
           child: Container(
             height: 42.h,
             decoration: BoxDecoration(
-              color: const Color(0xFFF8F8F8),
+              color: AppColors.border,
               borderRadius: BorderRadius.circular(14.r),
               border: Border.all(color: AppColors.border, width: 1.w),
             ),
@@ -96,7 +97,7 @@ class SearchBarWidget extends StatelessWidget {
               textAlign: TextAlign.right,
               textDirection: TextDirection.rtl,
               decoration: InputDecoration(
-                hintText: 'search_hint'.tr(),
+                hintText: context.tr('search_hint'),
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(11.r),
                   child: SvgPicture.asset(
@@ -110,9 +111,9 @@ class SearchBarWidget extends StatelessWidget {
                   ),
                 ),
                 hintStyle: theme.textTheme.bodySmall?.copyWith(
-                      color: AppColors.mutedText,
-                      fontSize: 12.sp,
-                    ),
+                  color: AppColors.black,
+                  fontSize: 12.sp,
+                ),
                 border: InputBorder.none,
                 disabledBorder: InputBorder.none,
                 enabledBorder: InputBorder.none,

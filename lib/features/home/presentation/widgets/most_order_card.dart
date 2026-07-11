@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
@@ -8,10 +7,7 @@ import '../../../../core/theme/app_styles.dart';
 import '../models/home_models.dart';
 
 class MostOrderCard extends StatelessWidget {
-  const MostOrderCard({
-    super.key,
-    required this.item,
-  });
+  const MostOrderCard({super.key, required this.item});
 
   final MostOrderedProductModel item;
 
@@ -21,18 +17,19 @@ class MostOrderCard extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      width: 164.w,
+      width: 240.w,
+
       decoration: AppStyles.sectionCardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
             child: Image.asset(
               item.imagePath,
               fit: BoxFit.cover,
-              width: 164.w,
-              height: 102.h,
+              width: 240.w,
+              height: 120.h,
             ),
           ),
           Expanded(
@@ -46,7 +43,7 @@ class MostOrderCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelLarge?.copyWith(
-                      fontSize: 11.sp,
+                      fontSize: 16.sp,
                       color: AppColors.darkText,
                       fontWeight: FontWeight.w500,
                     ),
@@ -69,70 +66,88 @@ class MostOrderCard extends StatelessWidget {
                             child: Text(
                               addon.resolve(locale),
                               style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 8.sp,
-                                color: AppColors.bodyText,
+                                fontSize: 12.sp,
+                                color: AppColors.grey,
                               ),
                             ),
                           ),
                         )
                         .toList(growable: false),
                   ),
-                  const Spacer(),
+
                   Row(
                     textDirection: TextDirection.ltr,
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Expanded(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SvgPicture.asset(
-                              AppAssets.deliveryIcon,
-                              width: 13.r,
-                              height: 13.r,
-                              colorFilter: const ColorFilter.mode(
-                                AppColors.mutedText,
-                                BlendMode.srcIn,
-                              ),
-                            ),
-                            SizedBox(width: 3.w),
-                            Text(
-                              item.prepTime.resolve(locale),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 9.sp,
-                              ),
-                            ),
-                            SizedBox(width: 6.w),
-                            Text(
-                              '•',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 9.sp,
-                                color: AppColors.mutedText,
-                              ),
-                            ),
-                            SizedBox(width: 6.w),
-                            Icon(
-                              Icons.star_rounded,
-                              size: 13.r,
-                              color: AppColors.accent,
-                            ),
-                            SizedBox(width: 2.w),
-                            Text(
-                              item.rating.toStringAsFixed(1),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 9.sp,
-                              ),
-                            ),
-                          ],
+                      // 1. Rating number
+                      Text(
+                        item.rating.toStringAsFixed(1),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 12.sp,
+                          color: AppColors.mutedText,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(width: 4.w),
+                      // 2. Star border icon
+                      Icon(
+                        Icons.star_border_rounded,
+                        size: 16.r,
+                        color: AppColors.mutedText,
+                      ),
+                      SizedBox(width: 6.w),
+                      // 3. Dot separator
+                      Text(
+                        '•',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 30.sp,
+                          color: AppColors.grey,
                         ),
                       ),
                       SizedBox(width: 6.w),
+                      // 4. Price text (e.g. 15 ج)
                       Text(
                         item.price.resolve(locale),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontSize: 13.sp,
-                          color: AppColors.accent,
-                          fontWeight: FontWeight.w800,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 12.sp,
+                          color: AppColors.mutedText,
+                          fontWeight: FontWeight.w500,
                         ),
+                      ),
+                      SizedBox(width: 4.w),
+                      // 5. Delivery motor bike icon
+                      Image.asset(
+                        AppAssets.deliveryBikeNew,
+                        width: 16.r,
+                        height: 16.r,
+                        color: AppColors.mutedText,
+                      ),
+                      SizedBox(width: 6.w),
+                      // 6. Dot separator
+                      Text(
+                        '•',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 30.sp,
+                          color: AppColors.grey,
+                        ),
+                      ),
+                      SizedBox(width: 6.w),
+                      // 7. Prep Time text (e.g. 45 دقيقة)
+                      Text(
+                        item.prepTime.resolve(locale),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 12.sp,
+                          color: AppColors.mutedText,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(width: 4.w),
+                      // 8. 24h Timer icon
+                      Image.asset(
+                        AppAssets.arrivalTimeNew,
+                        width: 16.r,
+                        height: 16.r,
+                        color: AppColors.mutedText,
                       ),
                     ],
                   ),

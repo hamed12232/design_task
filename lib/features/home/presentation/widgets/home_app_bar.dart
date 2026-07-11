@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -16,21 +17,11 @@ class HomeAppBar extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Row(
-      textDirection: TextDirection.ltr,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      textDirection: TextDirection.rtl,
       children: [
-        Text(
-          actionText,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: AppColors.darkText,
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        SizedBox(width: 12.w),
         Expanded(
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(
@@ -56,6 +47,25 @@ class HomeAppBar extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+        SizedBox(width: 12.w),
+        GestureDetector(
+          onTap: () {
+            if (context.locale.languageCode == 'ar') {
+              context.setLocale(const Locale('en'));
+            } else {
+              context.setLocale(const Locale('ar'));
+            }
+          },
+          child: Text(
+            actionText,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: AppColors.primary, // Make it primary colored to indicate it is clickable
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
+              decoration: TextDecoration.underline, // Underline to indicate clickable action
+            ),
           ),
         ),
       ],

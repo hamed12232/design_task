@@ -32,7 +32,7 @@ class _DesignTaskAppView extends StatelessWidget {
       builder: (context, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'app_title'.tr(),
+          onGenerateTitle: (context) => context.tr('app_title'),
           theme: AppTheme.light(),
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,

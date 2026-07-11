@@ -108,6 +108,8 @@ class HomeMockData {
     return HomeContentModel(
       promoBanners: [
         const PromoBannerModel(imagePath: AppAssets.promoBanner),
+        const PromoBannerModel(imagePath: AppAssets.promoBanner),
+        const PromoBannerModel(imagePath: AppAssets.promoBanner),
       ],
       categories: [
         const CategoryModel(
@@ -150,7 +152,7 @@ class HomeMockData {
             LocalizedText(ar: 'برجر + أجنحة للشواية', en: 'Burger + grilled wings'),
           ],
           prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
-          price: LocalizedText(ar: '15 ج.م', en: 'EGP 15'),
+          price: LocalizedText(ar: '15 ج', en: '15 EGP'),
           rating: 4.5,
           imagePath: AppAssets.mostOrderedCookDoor,
         ),
@@ -160,7 +162,7 @@ class HomeMockData {
             LocalizedText(ar: 'بيتزا + مشروبات', en: 'Pizza + drinks'),
           ],
           prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
-          price: LocalizedText(ar: '9 ج.م', en: 'EGP 9'),
+          price: LocalizedText(ar: '9 ج', en: '9 EGP'),
           rating: 4.5,
           imagePath: AppAssets.mostOrderedSpectra,
         ),
@@ -171,7 +173,7 @@ class HomeMockData {
             LocalizedText(ar: 'بطاطس', en: 'Fries'),
           ],
           prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
-          price: LocalizedText(ar: '35 ج.م', en: 'EGP 35'),
+          price: LocalizedText(ar: '35 ج', en: '35 EGP'),
           rating: 4.5,
           imagePath: AppAssets.mostOrderedMeal,
         ),
@@ -180,7 +182,7 @@ class HomeMockData {
         const MayLoveOfferModel(
           foodName: LocalizedText(ar: 'وجبة الأكيله', en: 'Akela meal'),
           restaurantName: LocalizedText(ar: 'مطعم هندي', en: 'Mandi House'),
-          price: LocalizedText(ar: '30 ج.م', en: 'EGP 30'),
+          price: LocalizedText(ar: '30 ج', en: '30 EGP'),
           deliveryTime: LocalizedText(ar: '60 دقيقة', en: '60 min'),
           imagePath: AppAssets.mayLoveFood,
           logoPath: AppAssets.mandiHouseLogo,
@@ -188,7 +190,7 @@ class HomeMockData {
         const MayLoveOfferModel(
           foodName: LocalizedText(ar: 'وجبة الأكيله', en: 'Akela meal'),
           restaurantName: LocalizedText(ar: 'مطعم هندي', en: 'Mandi House'),
-          price: LocalizedText(ar: '30 ج.م', en: 'EGP 30'),
+          price: LocalizedText(ar: '30 ج', en: '30 EGP'),
           deliveryTime: LocalizedText(ar: '60 دقيقة', en: '60 min'),
           imagePath: AppAssets.mayLoveFood,
           logoPath: AppAssets.mandiHouseLogo,

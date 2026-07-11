@@ -19,7 +19,7 @@ class SectionHeader extends StatelessWidget {
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      textDirection: TextDirection.rtl,
+      textDirection: TextDirection.ltr,
       children: [
         Expanded(
           child: Text(
@@ -28,8 +28,7 @@ class SectionHeader extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.titleMedium?.copyWith(
               color: AppColors.darkText,
-              fontSize: 17.sp,
-              fontWeight: FontWeight.w500,
+              
             ),
           ),
         ),
@@ -40,7 +39,7 @@ class SectionHeader extends StatelessWidget {
             children: [
               Icon(
                 Icons.keyboard_arrow_left_rounded,
-                size: 18.r,
+                size: 30.r,
                 color: AppColors.primary,
               ),
               SizedBox(width: 2.w),
@@ -48,7 +47,7 @@ class SectionHeader extends StatelessWidget {
                 actionText!,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: AppColors.primary,
-                  fontSize: 12.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w500,
                 ),
               ),

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_styles.dart';
 import '../models/home_models.dart';
@@ -23,53 +21,19 @@ class MayLoveCard extends StatelessWidget {
         : 'EGP 60';
 
     return Container(
-      width: 160.w,
+      width: 165.w,
       decoration: AppStyles.sectionCardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-                child: Image.asset(
-                  item.imagePath,
-                  fit: BoxFit.cover,
-                  width: 160.w,
-                  height: 104.h,
-                ),
-              ),
-              // Cart button overlay on bottom-start of the image
-              PositionedDirectional(
-                bottom: 8.h,
-                start: 8.w,
-                child: Container(
-                  width: 28.r,
-                  height: 28.r,
-                  decoration: const BoxDecoration(
-                    color: AppColors.surface,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 4,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.all(6.r),
-                    child: SvgPicture.asset(
-                      AppAssets.cartIcon,
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.darkText,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          ClipRRect(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(10.r)),
+            child: Image.asset(
+              item.imagePath,
+              fit: BoxFit.cover,
+              width: 165.w,
+              height: 130.h,
+            ),
           ),
           Expanded(
             child: Padding(
@@ -83,9 +47,9 @@ class MayLoveCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelLarge?.copyWith(
-                      fontSize: 11.sp,
+                      fontSize: 16.sp,
                       color: AppColors.darkText,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                   Row(
@@ -93,7 +57,7 @@ class MayLoveCard extends StatelessWidget {
                       Text(
                         item.price.resolve(locale),
                         style: theme.textTheme.labelLarge?.copyWith(
-                          fontSize: 12.sp,
+                          fontSize: 14.sp,
                           color: AppColors.accent,
                           fontWeight: FontWeight.w800,
                         ),
@@ -102,7 +66,7 @@ class MayLoveCard extends StatelessWidget {
                       Text(
                         oldPriceStr,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          fontSize: 9.sp,
+                          fontSize: 11.sp,
                           color: AppColors.mutedText,
                           decoration: TextDecoration.lineThrough,
                         ),
@@ -110,6 +74,7 @@ class MayLoveCard extends StatelessWidget {
                     ],
                   ),
                   Row(
+                    textDirection: TextDirection.ltr,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
@@ -118,22 +83,17 @@ class MayLoveCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.bodySmall?.copyWith(
-                            fontSize: 9.sp,
-                            color: AppColors.mutedText,
+                            fontSize: 12.sp,
+                            color: AppColors.black,
                           ),
                         ),
                       ),
-                      // Round black/gold logo placeholder to represent the restaurant icon in the design
+                      SizedBox(width: 8.w),
                       Container(
-                        width: 18.r,
-                        height: 18.r,
+                        width: 32.r,
+                        height: 32.r,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1D232B),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: const Color(0xFFFFAF3A),
-                            width: 0.8.w,
-                          ),
+                          borderRadius: BorderRadius.circular(10.r),
                           image: item.logoPath != null
                               ? DecorationImage(
                                   image: AssetImage(item.logoPath!),
@@ -141,15 +101,6 @@ class MayLoveCard extends StatelessWidget {
                                 )
                               : null,
                         ),
-                        child: item.logoPath != null
-                            ? null
-                            : Center(
-                                child: Icon(
-                                  Icons.restaurant_menu_rounded,
-                                  size: 10.r,
-                                  color: const Color(0xFFFFAF3A),
-                                ),
-                              ),
                       ),
                     ],
                   ),

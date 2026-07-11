@@ -18,7 +18,7 @@ class AppTextStyles {
         ),
         // Most Ordered Title / Card Title (Figma: 16px, Regular, Height 100%, Letter Spacing 0.01em)
         titleMedium: TextStyle(
-          fontSize: 16.sp,
+          fontSize: 23.sp,
           fontWeight: FontWeight.w400, // Regular (400)
           color: AppColors.darkText,
           height: 1.0,

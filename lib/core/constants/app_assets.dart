@@ -28,4 +28,9 @@ class AppAssets {
   static const String markerIcon = 'assets/images/icon_location.svg';
   static const String cartIcon = 'assets/images/icon_cart.svg';
   static const String searchIcon = 'assets/images/icon_search.svg';
+  static const String deliveryBikeNew = 'assets/images/Subtraction 1.png';
+  static const String arrivalTimeNew = 'assets/images/وقت الوصول.png';
+  static const String navHome = 'assets/images/home (1).png';
+  static const String navOrders = 'assets/images/2.png';
+  static const String navNotifications = 'assets/images/01 align center.png';
 }

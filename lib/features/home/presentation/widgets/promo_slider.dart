@@ -71,23 +71,26 @@ class _PromoSliderState extends State<PromoSlider> {
           ),
         ),
         SizedBox(height: 8.h),
-        Center(
-          child: Container(
-            width: 28.w,
-            height: 6.h,
-            decoration: BoxDecoration(
-              color: const Color(0xFFE5E7EB),
-              borderRadius: BorderRadius.circular(999.r),
-            ),
-            alignment: Alignment.center,
-            child: Container(
-              width: 6.w,
-              height: 6.h,
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-              ),
-            ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            widget.banners.length,
+            (index) {
+              final isSelected =
+                  (_currentPageIndex % widget.banners.length) == index;
+              return AnimatedContainer(
+                duration: const Duration(milliseconds: 300),
+                width: isSelected ? 16.w : 6.w,
+                height: 6.h,
+                margin: EdgeInsets.symmetric(horizontal: 3.w),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColors.primary
+                      : const Color(0xFFE5E7EB),
+                  borderRadius: BorderRadius.circular(3.r),
+                ),
+              );
+            },
           ),
         ),
       ],
@@ -103,7 +106,7 @@ class _PromoBannerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18.r),
+      borderRadius: BorderRadius.circular(10.r),
       child: Image.asset(
         banner.imagePath,
         fit: BoxFit.cover,

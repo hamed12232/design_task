@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
@@ -19,13 +20,9 @@ class HomeBottomNavBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 16.r,
-            offset: Offset(0, -3.h),
-          ),
-        ],
+        border: Border(
+          top: BorderSide(color: AppColors.lightGrey.withValues(alpha: 0.6)),
+        ),
       ),
       padding: EdgeInsets.only(bottom: 8.h, top: 8.h),
       child: SafeArea(
@@ -34,26 +31,30 @@ class HomeBottomNavBar extends StatelessWidget {
           textDirection: Directionality.of(context),
           children: [
             _NavItem(
-              label: 'home'.tr(),
+              label: context.tr('home'),
               icon: Icons.home_rounded,
+              imagePath: AppAssets.navHome,
               isSelected: selectedIndex == 0,
               onTap: () => onTap(0),
             ),
             _NavItem(
-              label: 'orders'.tr(),
+              label: context.tr('orders'),
               icon: Icons.shopping_cart_outlined,
+              imagePath: AppAssets.navOrders,
               isSelected: selectedIndex == 1,
               onTap: () => onTap(1),
             ),
             _NavItem(
-              label: 'notifications'.tr(),
+              label: context.tr('notifications'),
               icon: Icons.notifications_none_rounded,
+              imagePath: AppAssets.navNotifications,
               isSelected: selectedIndex == 2,
               onTap: () => onTap(2),
             ),
             _NavItem(
-              label: 'account'.tr(),
+              label: context.tr('account'),
               icon: Icons.person_outline_rounded,
+              imagePath: null,
               isSelected: selectedIndex == 3,
               onTap: () => onTap(3),
             ),
@@ -67,13 +68,15 @@ class HomeBottomNavBar extends StatelessWidget {
 class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.label,
-    required this.icon,
+    this.icon,
+    this.imagePath,
     required this.isSelected,
     required this.onTap,
   });
 
   final String label;
-  final IconData icon;
+  final IconData? icon;
+  final String? imagePath;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -89,7 +92,17 @@ class _NavItem extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 22.r, color: color),
+              if (imagePath != null)
+                Image.asset(
+                  imagePath!,
+                  width: 22.r,
+                  height: 22.r,
+                  color: color,
+                )
+              else if (icon != null)
+                Icon(icon, size: 27.r, color: color)
+              else
+                SizedBox(height: 22.r),
               SizedBox(height: 4.h),
               Text(
                 label,
