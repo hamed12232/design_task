@@ -1,0 +1,20 @@
+{
+  "app_title": "Saree3",
+  "change_city": "Change",
+  "current_city": "Tanta, Stadium area",
+  "search_hint": "Search for a meal or restaurant",
+  "categories_title": "Categories",
+  "reorder_title": "Reorder",
+  "reorder_button": "Reorder",
+  "most_ordered_title": "Most ordered",
+  "may_love_title": "You may love",
+  "all": "All",
+  "special_sale": "Special sale",
+  "home": "Home",
+  "orders": "Orders",
+  "notifications": "Notifications",
+  "account": "Account",
+  "loading": "Loading...",
+  "load_failed": "Failed to load data",
+  "cart_price": "EGP 300"
+}

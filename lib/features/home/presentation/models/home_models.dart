@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+
+class LocalizedText {
+  const LocalizedText({
+    required this.ar,
+    required this.en,
+  });
+
+  final String ar;
+  final String en;
+
+  String resolve(Locale locale) {
+    return locale.languageCode == 'ar' ? ar : en;
+  }
+}
+
+class PromoBannerModel {
+  const PromoBannerModel({
+    required this.imagePath,
+  });
+
+  final String imagePath;
+}
+
+class CategoryModel {
+  const CategoryModel({
+    required this.title,
+    required this.imagePath,
+  });
+
+  final LocalizedText title;
+  final String imagePath;
+}
+
+class ReorderRestaurantModel {
+  const ReorderRestaurantModel({
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.colors,
+  });
+
+  final LocalizedText title;
+  final LocalizedText description;
+  final IconData icon;
+  final List<Color> colors;
+}
+
+class MostOrderedProductModel {
+  const MostOrderedProductModel({
+    required this.title,
+    required this.addons,
+    required this.prepTime,
+    required this.price,
+    required this.rating,
+    required this.imagePath,
+  });
+
+  final LocalizedText title;
+  final List<LocalizedText> addons;
+  final LocalizedText prepTime;
+  final LocalizedText price;
+  final double rating;
+  final String imagePath;
+}
+
+class MayLoveOfferModel {
+  const MayLoveOfferModel({
+    required this.foodName,
+    required this.restaurantName,
+    required this.price,
+    required this.deliveryTime,
+    required this.imagePath,
+  });
+
+  final LocalizedText foodName;
+  final LocalizedText restaurantName;
+  final LocalizedText price;
+  final LocalizedText deliveryTime;
+  final String imagePath;
+}
+
+class HomeContentModel {
+  const HomeContentModel({
+    required this.promoBanners,
+    required this.categories,
+    required this.reorderRestaurants,
+    required this.mostOrderedProducts,
+    required this.mayLoveOffers,
+  });
+
+  final List<PromoBannerModel> promoBanners;
+  final List<CategoryModel> categories;
+  final List<ReorderRestaurantModel> reorderRestaurants;
+  final List<MostOrderedProductModel> mostOrderedProducts;
+  final List<MayLoveOfferModel> mayLoveOffers;
+}
+
+class HomeMockData {
+  const HomeMockData._();
+
+  static HomeContentModel get content {
+    return const HomeContentModel(
+      promoBanners: [
+        PromoBannerModel(imagePath: 'assets/images/Group 29324.svg'),
+      ],
+      categories: [
+        CategoryModel(
+          title: LocalizedText(ar: 'الطلب السريع', en: 'Quick order'),
+          imagePath: 'assets/images/Group 29458.svg',
+        ),
+        CategoryModel(
+          title: LocalizedText(ar: 'المطاعم', en: 'Restaurants'),
+          imagePath: 'assets/images/Group 29459.svg',
+        ),
+        CategoryModel(
+          title: LocalizedText(ar: 'بقال', en: 'Grocery'),
+          imagePath: 'assets/images/Group 29460.svg',
+        ),
+        CategoryModel(
+          title: LocalizedText(ar: 'عروض', en: 'Offers'),
+          imagePath: 'assets/images/Image 36.svg',
+        ),
+      ],
+      reorderRestaurants: [
+        ReorderRestaurantModel(
+          title: LocalizedText(ar: 'مطعم هندى', en: 'Mandi House'),
+          description: LocalizedText(ar: 'وجبة العائلة', en: 'Family meal'),
+          icon: Icons.outdoor_grill_rounded,
+          colors: [Color(0xFF0B6F77), Color(0xFF21C7A7)],
+        ),
+        ReorderRestaurantModel(
+          title: LocalizedText(ar: 'طلب سريع', en: 'Quick order'),
+          description: LocalizedText(ar: 'متجر السلام', en: 'Al Salam store'),
+          icon: Icons.bolt_rounded,
+          colors: [Color(0xFFFFA332), Color(0xFFFFD36C)],
+        ),
+      ],
+      mostOrderedProducts: [
+        MostOrderedProductModel(
+          title: LocalizedText(ar: 'كوك دور', en: 'Cook Door'),
+          addons: [
+            LocalizedText(ar: 'برجر + أجنحة للشواية', en: 'Burger + grilled wings'),
+          ],
+          prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
+          price: LocalizedText(ar: '15 ج.م', en: 'EGP 15'),
+          rating: 4.5,
+          imagePath: 'assets/images/Mask Group 9.svg',
+        ),
+        MostOrderedProductModel(
+          title: LocalizedText(ar: 'سكينرا كافية', en: 'Spectra Cafe'),
+          addons: [
+            LocalizedText(ar: 'بيتزا + مشروبات', en: 'Pizza + drinks'),
+          ],
+          prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
+          price: LocalizedText(ar: '9 ج.م', en: 'EGP 9'),
+          rating: 4.5,
+          imagePath: 'assets/images/spectra.svg',
+        ),
+        MostOrderedProductModel(
+          title: LocalizedText(ar: 'وجبة الكباب', en: 'Kebab meal'),
+          addons: [
+            LocalizedText(ar: 'صوص الثوم', en: 'Garlic sauce'),
+            LocalizedText(ar: 'بطاطس', en: 'Fries'),
+          ],
+          prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
+          price: LocalizedText(ar: '35 ج.م', en: 'EGP 35'),
+          rating: 4.5,
+          imagePath: 'assets/images/Mask Group 5.svg',
+        ),
+      ],
+      mayLoveOffers: [
+        MayLoveOfferModel(
+          foodName: LocalizedText(ar: 'وجبة الأكيلة', en: 'Akela meal'),
+          restaurantName: LocalizedText(ar: 'مطعم هندى', en: 'Mandi House'),
+          price: LocalizedText(ar: '30 ج.م', en: 'EGP 30'),
+          deliveryTime: LocalizedText(ar: '60 دقيقة', en: '60 min'),
+          imagePath: 'assets/images/Frame 1.svg',
+        ),
+        MayLoveOfferModel(
+          foodName: LocalizedText(ar: 'وجبة الأكيلة', en: 'Akela meal'),
+          restaurantName: LocalizedText(ar: 'مطعم هندى', en: 'Mandi House'),
+          price: LocalizedText(ar: '30 ج.م', en: 'EGP 30'),
+          deliveryTime: LocalizedText(ar: '60 دقيقة', en: '60 min'),
+          imagePath: 'assets/images/Frame 2.svg',
+        ),
+      ],
+    );
+  }
+}
