@@ -1,12 +1,17 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 import 'app_text_styles.dart';
 
 class AppTheme {
   static ThemeData light() {
-    final baseTheme = ThemeData.light(useMaterial3: false);
+    final baseTheme = ThemeData(
+      brightness: Brightness.light,
+      useMaterial3: false,
+      fontFamily: GoogleFonts.tajawal().fontFamily,
+    );
     final colorScheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       brightness: Brightness.light,
@@ -53,4 +58,3 @@ class AppTheme {
     );
   }
 }
-

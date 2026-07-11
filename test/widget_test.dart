@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:design_task/app/app.dart';
-import 'package:design_task/core/di/injection_container.dart';
 import 'package:design_task/features/home/presentation/widgets/categories_list.dart';
 import 'package:design_task/features/home/presentation/widgets/may_love_list.dart';
 import 'package:design_task/features/home/presentation/widgets/most_order_list.dart';
@@ -17,7 +16,6 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    configureDependencies();
     await tester.pumpWidget(const DesignTaskApp());
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();

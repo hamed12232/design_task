@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -6,11 +6,7 @@ import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class HomeAppBar extends StatelessWidget {
-  const HomeAppBar({
-    super.key,
-    required this.title,
-    required this.actionText,
-  });
+  const HomeAppBar({super.key, required this.title, required this.actionText});
 
   final String title;
   final String actionText;
@@ -20,20 +16,18 @@ class HomeAppBar extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Row(
+      textDirection: TextDirection.ltr,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        // "تغيير" text (on the left in RTL)
         Text(
           actionText,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: AppColors.darkText,
             fontSize: 13.sp,
-            fontWeight: FontWeight.w600,
-            decoration: TextDecoration.underline,
+            fontWeight: FontWeight.w500,
           ),
         ),
         SizedBox(width: 12.w),
-        // Location info (on the right in RTL)
         Expanded(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -57,7 +51,7 @@ class HomeAppBar extends StatelessWidget {
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: AppColors.darkText,
                     fontSize: 13.sp,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),

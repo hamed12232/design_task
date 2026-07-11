@@ -32,19 +32,29 @@ class ReorderCard extends StatelessWidget {
                 Container(
                   width: 36.r,
                   height: 36.r,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: item.colors,
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    item.icon,
-                    color: AppColors.surface,
-                    size: 18.r,
-                  ),
+                  decoration: item.imagePath != null
+                      ? BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: AssetImage(item.imagePath!),
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      : BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: item.colors,
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                  child: item.imagePath != null
+                      ? null
+                      : Icon(
+                          item.icon,
+                          color: AppColors.surface,
+                          size: 18.r,
+                        ),
                 ),
                 SizedBox(width: 8.w),
                 Expanded(

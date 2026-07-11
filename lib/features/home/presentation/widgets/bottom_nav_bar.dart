@@ -1,18 +1,18 @@
-﻿import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/app_colors.dart';
-import '../cubit/home_cubit.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({
     super.key,
     required this.selectedIndex,
+    required this.onTap,
   });
 
   final int selectedIndex;
+  final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -37,25 +37,25 @@ class HomeBottomNavBar extends StatelessWidget {
               label: 'home'.tr(),
               icon: Icons.home_rounded,
               isSelected: selectedIndex == 0,
-              onTap: () => context.read<HomeCubit>().onBottomNavigationSelected(0),
+              onTap: () => onTap(0),
             ),
             _NavItem(
               label: 'orders'.tr(),
-              icon: Icons.receipt_long_rounded,
+              icon: Icons.shopping_cart_outlined,
               isSelected: selectedIndex == 1,
-              onTap: () => context.read<HomeCubit>().onBottomNavigationSelected(1),
+              onTap: () => onTap(1),
             ),
             _NavItem(
               label: 'notifications'.tr(),
               icon: Icons.notifications_none_rounded,
               isSelected: selectedIndex == 2,
-              onTap: () => context.read<HomeCubit>().onBottomNavigationSelected(2),
+              onTap: () => onTap(2),
             ),
             _NavItem(
               label: 'account'.tr(),
               icon: Icons.person_outline_rounded,
               isSelected: selectedIndex == 3,
-              onTap: () => context.read<HomeCubit>().onBottomNavigationSelected(3),
+              onTap: () => onTap(3),
             ),
           ],
         ),
@@ -108,4 +108,3 @@ class _NavItem extends StatelessWidget {
     );
   }
 }
-

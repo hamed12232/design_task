@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../models/home_models.dart';
@@ -25,7 +24,7 @@ class CategoryCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16.r),
-            child: SvgPicture.asset(
+            child: Image.asset(
               category.imagePath,
               fit: BoxFit.cover,
               width: 96.w,

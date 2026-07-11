@@ -32,7 +32,7 @@ class MayLoveCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-                child: SvgPicture.asset(
+                child: Image.asset(
                   item.imagePath,
                   fit: BoxFit.cover,
                   width: 160.w,
@@ -134,14 +134,22 @@ class MayLoveCard extends StatelessWidget {
                             color: const Color(0xFFFFAF3A),
                             width: 0.8.w,
                           ),
+                          image: item.logoPath != null
+                              ? DecorationImage(
+                                  image: AssetImage(item.logoPath!),
+                                  fit: BoxFit.cover,
+                                )
+                              : null,
                         ),
-                        child: Center(
-                          child: Icon(
-                            Icons.restaurant_menu_rounded,
-                            size: 10.r,
-                            color: const Color(0xFFFFAF3A),
-                          ),
-                        ),
+                        child: item.logoPath != null
+                            ? null
+                            : Center(
+                                child: Icon(
+                                  Icons.restaurant_menu_rounded,
+                                  size: 10.r,
+                                  color: const Color(0xFFFFAF3A),
+                                ),
+                              ),
                       ),
                     ],
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_assets.dart';
 
 class LocalizedText {
   const LocalizedText({
@@ -38,12 +39,14 @@ class ReorderRestaurantModel {
     required this.description,
     required this.icon,
     required this.colors,
+    this.imagePath,
   });
 
   final LocalizedText title;
   final LocalizedText description;
   final IconData icon;
   final List<Color> colors;
+  final String? imagePath;
 }
 
 class MostOrderedProductModel {
@@ -71,6 +74,7 @@ class MayLoveOfferModel {
     required this.price,
     required this.deliveryTime,
     required this.imagePath,
+    this.logoPath,
   });
 
   final LocalizedText foodName;
@@ -78,6 +82,7 @@ class MayLoveOfferModel {
   final LocalizedText price;
   final LocalizedText deliveryTime;
   final String imagePath;
+  final String? logoPath;
 }
 
 class HomeContentModel {
@@ -100,44 +105,46 @@ class HomeMockData {
   const HomeMockData._();
 
   static HomeContentModel get content {
-    return const HomeContentModel(
+    return HomeContentModel(
       promoBanners: [
-        PromoBannerModel(imagePath: 'assets/images/Group 29324.svg'),
+        const PromoBannerModel(imagePath: AppAssets.promoBanner),
       ],
       categories: [
-        CategoryModel(
+        const CategoryModel(
           title: LocalizedText(ar: 'الطلب السريع', en: 'Quick order'),
-          imagePath: 'assets/images/Group 29458.svg',
+          imagePath: AppAssets.categoryFastDelivery,
         ),
-        CategoryModel(
+        const CategoryModel(
           title: LocalizedText(ar: 'المطاعم', en: 'Restaurants'),
-          imagePath: 'assets/images/Group 29459.svg',
+          imagePath: AppAssets.categoryRestaurants,
         ),
-        CategoryModel(
+        const CategoryModel(
           title: LocalizedText(ar: 'بقال', en: 'Grocery'),
-          imagePath: 'assets/images/Group 29460.svg',
+          imagePath: AppAssets.categoryGrocery,
         ),
-        CategoryModel(
+        const CategoryModel(
           title: LocalizedText(ar: 'عروض', en: 'Offers'),
-          imagePath: 'assets/images/Image 36.svg',
+          imagePath: AppAssets.categoryOffers,
         ),
       ],
       reorderRestaurants: [
-        ReorderRestaurantModel(
-          title: LocalizedText(ar: 'مطعم هندى', en: 'Mandi House'),
+        const ReorderRestaurantModel(
+          title: LocalizedText(ar: 'مطعم هندي', en: 'Mandi House'),
           description: LocalizedText(ar: 'وجبة العائلة', en: 'Family meal'),
           icon: Icons.outdoor_grill_rounded,
           colors: [Color(0xFF0B6F77), Color(0xFF21C7A7)],
+          imagePath: AppAssets.mandiHouseLogo,
         ),
-        ReorderRestaurantModel(
+        const ReorderRestaurantModel(
           title: LocalizedText(ar: 'طلب سريع', en: 'Quick order'),
           description: LocalizedText(ar: 'متجر السلام', en: 'Al Salam store'),
           icon: Icons.bolt_rounded,
           colors: [Color(0xFFFFA332), Color(0xFFFFD36C)],
+          imagePath: AppAssets.quickOrderLogo,
         ),
       ],
       mostOrderedProducts: [
-        MostOrderedProductModel(
+        const MostOrderedProductModel(
           title: LocalizedText(ar: 'كوك دور', en: 'Cook Door'),
           addons: [
             LocalizedText(ar: 'برجر + أجنحة للشواية', en: 'Burger + grilled wings'),
@@ -145,9 +152,9 @@ class HomeMockData {
           prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
           price: LocalizedText(ar: '15 ج.م', en: 'EGP 15'),
           rating: 4.5,
-          imagePath: 'assets/images/Mask Group 9.svg',
+          imagePath: AppAssets.mostOrderedCookDoor,
         ),
-        MostOrderedProductModel(
+        const MostOrderedProductModel(
           title: LocalizedText(ar: 'سكينرا كافية', en: 'Spectra Cafe'),
           addons: [
             LocalizedText(ar: 'بيتزا + مشروبات', en: 'Pizza + drinks'),
@@ -155,9 +162,9 @@ class HomeMockData {
           prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
           price: LocalizedText(ar: '9 ج.م', en: 'EGP 9'),
           rating: 4.5,
-          imagePath: 'assets/images/spectra.svg',
+          imagePath: AppAssets.mostOrderedSpectra,
         ),
-        MostOrderedProductModel(
+        const MostOrderedProductModel(
           title: LocalizedText(ar: 'وجبة الكباب', en: 'Kebab meal'),
           addons: [
             LocalizedText(ar: 'صوص الثوم', en: 'Garlic sauce'),
@@ -166,23 +173,25 @@ class HomeMockData {
           prepTime: LocalizedText(ar: '45 دقيقة', en: '45 min'),
           price: LocalizedText(ar: '35 ج.م', en: 'EGP 35'),
           rating: 4.5,
-          imagePath: 'assets/images/Mask Group 5.svg',
+          imagePath: AppAssets.mostOrderedMeal,
         ),
       ],
       mayLoveOffers: [
-        MayLoveOfferModel(
-          foodName: LocalizedText(ar: 'وجبة الأكيلة', en: 'Akela meal'),
-          restaurantName: LocalizedText(ar: 'مطعم هندى', en: 'Mandi House'),
+        const MayLoveOfferModel(
+          foodName: LocalizedText(ar: 'وجبة الأكيله', en: 'Akela meal'),
+          restaurantName: LocalizedText(ar: 'مطعم هندي', en: 'Mandi House'),
           price: LocalizedText(ar: '30 ج.م', en: 'EGP 30'),
           deliveryTime: LocalizedText(ar: '60 دقيقة', en: '60 min'),
-          imagePath: 'assets/images/Frame 1.svg',
+          imagePath: AppAssets.mayLoveFood,
+          logoPath: AppAssets.mandiHouseLogo,
         ),
-        MayLoveOfferModel(
-          foodName: LocalizedText(ar: 'وجبة الأكيلة', en: 'Akela meal'),
-          restaurantName: LocalizedText(ar: 'مطعم هندى', en: 'Mandi House'),
+        const MayLoveOfferModel(
+          foodName: LocalizedText(ar: 'وجبة الأكيله', en: 'Akela meal'),
+          restaurantName: LocalizedText(ar: 'مطعم هندي', en: 'Mandi House'),
           price: LocalizedText(ar: '30 ج.م', en: 'EGP 30'),
           deliveryTime: LocalizedText(ar: '60 دقيقة', en: '60 min'),
-          imagePath: 'assets/images/Frame 2.svg',
+          imagePath: AppAssets.mayLoveFood,
+          logoPath: AppAssets.mandiHouseLogo,
         ),
       ],
     );

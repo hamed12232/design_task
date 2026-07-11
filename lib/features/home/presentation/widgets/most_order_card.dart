@@ -28,7 +28,7 @@ class MostOrderCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-            child: SvgPicture.asset(
+            child: Image.asset(
               item.imagePath,
               fit: BoxFit.cover,
               width: 164.w,
@@ -48,6 +48,7 @@ class MostOrderCard extends StatelessWidget {
                     style: theme.textTheme.labelLarge?.copyWith(
                       fontSize: 11.sp,
                       color: AppColors.darkText,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   SizedBox(height: 4.h),
@@ -78,46 +79,62 @@ class MostOrderCard extends StatelessWidget {
                   ),
                   const Spacer(),
                   Row(
+                    textDirection: TextDirection.ltr,
                     children: [
-                      SvgPicture.asset(
-                        AppAssets.deliveryIcon,
-                        width: 13.r,
-                        height: 13.r,
-                        colorFilter: const ColorFilter.mode(
-                          AppColors.mutedText,
-                          BlendMode.srcIn,
+                      Expanded(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SvgPicture.asset(
+                              AppAssets.deliveryIcon,
+                              width: 13.r,
+                              height: 13.r,
+                              colorFilter: const ColorFilter.mode(
+                                AppColors.mutedText,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            SizedBox(width: 3.w),
+                            Text(
+                              item.prepTime.resolve(locale),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontSize: 9.sp,
+                              ),
+                            ),
+                            SizedBox(width: 6.w),
+                            Text(
+                              '•',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontSize: 9.sp,
+                                color: AppColors.mutedText,
+                              ),
+                            ),
+                            SizedBox(width: 6.w),
+                            Icon(
+                              Icons.star_rounded,
+                              size: 13.r,
+                              color: AppColors.accent,
+                            ),
+                            SizedBox(width: 2.w),
+                            Text(
+                              item.rating.toStringAsFixed(1),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontSize: 9.sp,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      SizedBox(width: 3.w),
+                      SizedBox(width: 6.w),
                       Text(
-                        item.prepTime.resolve(locale),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          fontSize: 9.sp,
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                      Icon(
-                        Icons.star_rounded,
-                        size: 13.r,
-                        color: AppColors.accent,
-                      ),
-                      SizedBox(width: 3.w),
-                      Text(
-                        item.rating.toStringAsFixed(1),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          fontSize: 9.sp,
+                        item.price.resolve(locale),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontSize: 13.sp,
+                          color: AppColors.accent,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ],
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    item.price.resolve(locale),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontSize: 13.sp,
-                      color: AppColors.primaryDark,
-                      fontWeight: FontWeight.w800,
-                    ),
                   ),
                 ],
               ),

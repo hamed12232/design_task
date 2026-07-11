@@ -19,6 +19,7 @@ class SectionHeader extends StatelessWidget {
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      textDirection: TextDirection.rtl,
       children: [
         Expanded(
           child: Text(
@@ -28,19 +29,32 @@ class SectionHeader extends StatelessWidget {
             style: theme.textTheme.titleMedium?.copyWith(
               color: AppColors.darkText,
               fontSize: 17.sp,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),
         if (actionText != null)
-          Text(
-            actionText!,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: AppColors.primary,
-              fontSize: 12.sp,
-            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            textDirection: TextDirection.ltr,
+            children: [
+              Icon(
+                Icons.keyboard_arrow_left_rounded,
+                size: 18.r,
+                color: AppColors.primary,
+              ),
+              SizedBox(width: 2.w),
+              Text(
+                actionText!,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: AppColors.primary,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
       ],
     );
   }
 }
-

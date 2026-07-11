@@ -1,7 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/app_assets.dart';
@@ -12,10 +11,11 @@ class SearchBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
 
     return Row(
+      textDirection: TextDirection.ltr,
       children: [
-        // Cart and Price Widget (Left side in RTL)
         Container(
           height: 42.h,
           padding: EdgeInsets.symmetric(horizontal: 10.w),
@@ -29,11 +29,11 @@ class SearchBarWidget extends StatelessWidget {
             children: [
               Text(
                 'cart_price'.tr(),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.darkText,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12.sp,
-                    ),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: AppColors.darkText,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12.sp,
+                ),
               ),
               SizedBox(width: 8.w),
               Container(
@@ -68,7 +68,7 @@ class SearchBarWidget extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         '50',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        style: theme.textTheme.labelSmall?.copyWith(
                               color: AppColors.surface,
                               fontSize: 8.sp,
                               fontWeight: FontWeight.w700,
@@ -82,19 +82,19 @@ class SearchBarWidget extends StatelessWidget {
           ),
         ),
         SizedBox(width: 10.w),
-        // Search Input field
         Expanded(
           child: Container(
             height: 42.h,
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: const Color(0xFFF8F8F8),
               borderRadius: BorderRadius.circular(14.r),
               border: Border.all(color: AppColors.border, width: 1.w),
             ),
             child: TextField(
               readOnly: true,
               showCursor: false,
-              textDirection: Directionality.of(context),
+              textAlign: TextAlign.right,
+              textDirection: TextDirection.rtl,
               decoration: InputDecoration(
                 hintText: 'search_hint'.tr(),
                 prefixIcon: Padding(
@@ -104,12 +104,12 @@ class SearchBarWidget extends StatelessWidget {
                     width: 20.r,
                     height: 20.r,
                     colorFilter: const ColorFilter.mode(
-                      AppColors.mutedText,
+                      AppColors.darkText,
                       BlendMode.srcIn,
                     ),
                   ),
                 ),
-                hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+                hintStyle: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.mutedText,
                       fontSize: 12.sp,
                     ),
